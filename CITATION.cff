@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code, scenarios, or results, please cite this repository."
+title: "Lightweight Enterprise AI Governance Experiment"
+type: software
+authors:
+  - family-names: "Fabbri"
+    given-names: "Adan"
+    orcid: "https://orcid.org/0009-0006-4871-6675"
+version: "1.0.0"
+date-released: "2026-07-28"
+license: MIT
+keywords:
+  - artificial intelligence
+  - AI governance
+  - enterprise AI
+  - language models
+  - responsible AI
+  - reproducible research
