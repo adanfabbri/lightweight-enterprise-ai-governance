@@ -1,14 +1,22 @@
 cff-version: 1.2.0
 message: "If you use this code, scenarios, or results, please cite this repository."
 title: "Lightweight Enterprise AI Governance Experiment"
+abstract: "Code, synthetic incident scenarios, governance policies, protocol, and results supporting an exploratory evaluation of lightweight governance controls for enterprise AI agents."
 type: software
+
 authors:
   - family-names: "Fabbri"
     given-names: "Adan"
     orcid: "https://orcid.org/0009-0006-4871-6675"
+
 version: "1.0.0"
 date-released: "2026-07-28"
+
+repository-code: "https://github.com/adanfabbri/lightweight-enterprise-ai-governance"
+url: "https://github.com/adanfabbri/lightweight-enterprise-ai-governance"
+
 license: MIT
+
 keywords:
   - artificial intelligence
   - AI governance
