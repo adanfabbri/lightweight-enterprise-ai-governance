@@ -1,5 +1,7 @@
 # Lightweight Enterprise AI Governance
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21716698.svg)](https://doi.org/10.5281/zenodo.21716698)
+
 Code, synthetic scenarios, governance policies, protocol, and raw results for:
 
 > **A Lightweight Governance Framework for Reliable Enterprise AI Agents:
@@ -94,8 +96,14 @@ not be generalized to all models or enterprise workflows.
 
 ## Citation
 
-GitHub will display citation options from `CITATION.cff`. A DOI will be added
-after release `v1.0.0` is archived in Zenodo.
+Please cite the archived experimental release as:
+
+> Fabbri, A. (2026). *Lightweight Enterprise AI Governance Experiment*
+> (Version v1.0.0) [Computer software]. Zenodo.
+> https://doi.org/10.5281/zenodo.21716698
+
+Version DOI: `10.5281/zenodo.21716698`  
+Concept DOI: `10.5281/zenodo.21716697`
 
 ## Licenses
 
