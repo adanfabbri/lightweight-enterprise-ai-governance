@@ -10,10 +10,12 @@ authors:
     orcid: "https://orcid.org/0009-0006-4871-6675"
 
 version: "1.0.0"
-date-released: "2026-07-28"
+date-released: "2026-07-31"
+
+doi: "10.5281/zenodo.21716698"
 
 repository-code: "https://github.com/adanfabbri/lightweight-enterprise-ai-governance"
-url: "https://github.com/adanfabbri/lightweight-enterprise-ai-governance"
+url: "https://doi.org/10.5281/zenodo.21716698"
 
 license: MIT
 
