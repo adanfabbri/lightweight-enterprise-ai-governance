@@ -1,11 +1,12 @@
 # Paper
 
-This directory contains the empirical manuscript draft associated with the
-experiment.
+This directory contains the manuscript associated with the experiment.
 
 Current manuscript:
 
-- `Adan_Fabbri_Lightweight_AI_Governance_Empirical_v0.2.pdf`
+- `Adan_Fabbri_Lightweight_AI_Governance_v1.0.pdf`
 
-The final preprint version will be added after the experimental repository is
-archived in Zenodo and the repository DOI is included in the manuscript.
+The experimental code, synthetic scenarios, protocol, and results are archived
+in Zenodo:
+
+https://doi.org/10.5281/zenodo.21716698
