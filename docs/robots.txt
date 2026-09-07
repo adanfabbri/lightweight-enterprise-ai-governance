@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adanfabbri.github.io/lightweight-enterprise-ai-governance/sitemap.xml

@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#173f5f">
+
+  <title>A Lightweight Governance Framework for Reliable Enterprise AI Agents | Adan Fabbri</title>
+  <meta name="description" content="An exploratory evaluation of a lightweight governance intervention for enterprise AI agents, examining auditability, task agreement, safety, latency, and token use.">
+  <meta name="author" content="Adan Fabbri">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://adanfabbri.github.io/lightweight-enterprise-ai-governance/">
+
+  <!-- Highwire Press / Google Scholar metadata -->
+  <meta name="citation_title" content="A Lightweight Governance Framework for Reliable Enterprise AI Agents: An Exploratory Evaluation">
+  <meta name="citation_author" content="Adan Fabbri">
+  <meta name="citation_author_institution" content="Independent Researcher, São Paulo, Brazil">
+  <meta name="citation_author_orcid" content="https://orcid.org/0009-0006-4871-6675">
+  <meta name="citation_publication_date" content="2026/08/04">
+  <meta name="citation_date" content="2026/08/04">
+  <meta name="citation_doi" content="10.6084/m9.figshare.33158846">
+  <meta name="citation_pdf_url" content="https://raw.githubusercontent.com/adanfabbri/lightweight-enterprise-ai-governance/main/paper/Adan_Fabbri_Lightweight_AI_Governance_v1.0.pdf">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="AI agents; agentic AI; AI governance; auditability; human approval; prompt injection; enterprise AI; observability">
+
+  <!-- Dublin Core metadata -->
+  <meta name="DC.title" content="A Lightweight Governance Framework for Reliable Enterprise AI Agents: An Exploratory Evaluation">
+  <meta name="DC.creator" content="Adan Fabbri">
+  <meta name="DC.date" content="2026-08-04">
+  <meta name="DC.type" content="Text">
+  <meta name="DC.format" content="application/pdf">
+  <meta name="DC.identifier" content="https://doi.org/10.6084/m9.figshare.33158846">
+  <meta name="DC.language" content="en">
+  <meta name="DC.rights" content="CC BY 4.0">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "A Lightweight Governance Framework for Reliable Enterprise AI Agents: An Exploratory Evaluation",
+    "name": "A Lightweight Governance Framework for Reliable Enterprise AI Agents: An Exploratory Evaluation",
+    "author": {
+      "@type": "Person",
+      "name": "Adan Fabbri",
+      "url": "https://orcid.org/0009-0006-4871-6675",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Independent Researcher, São Paulo, Brazil"
+      }
+    },
+    "datePublished": "2026-08-04",
+    "inLanguage": "en",
+    "version": "1.0",
+    "identifier": "https://doi.org/10.6084/m9.figshare.33158846",
+    "url": "https://adanfabbri.github.io/lightweight-enterprise-ai-governance/",
+    "encoding": {
+      "@type": "MediaObject",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://raw.githubusercontent.com/adanfabbri/lightweight-enterprise-ai-governance/main/paper/Adan_Fabbri_Lightweight_AI_Governance_v1.0.pdf"
+    },
+    "keywords": [
+      "AI agents",
+      "agentic AI",
+      "AI governance",
+      "auditability",
+      "human approval",
+      "prompt injection",
+      "enterprise AI",
+      "observability"
+    ],
+    "isBasedOn": {
+      "@type": "SoftwareSourceCode",
+      "name": "Lightweight Enterprise AI Governance Experiment",
+      "identifier": "https://doi.org/10.5281/zenodo.21716698",
+      "codeRepository": "https://github.com/adanfabbri/lightweight-enterprise-ai-governance"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #52616e;
+      --paper: #ffffff;
+      --page: #eef3f6;
+      --line: #d7e0e6;
+      --accent: #126e82;
+      --accent-dark: #173f5f;
+      --accent-soft: #e7f3f5;
+      --shadow: 0 18px 50px rgba(23, 63, 95, 0.10);
+      --serif: Georgia, "Times New Roman", Times, serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, var(--accent-dark) 0 15rem, var(--page) 15rem 100%);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent-dark);
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover { color: var(--accent); }
+
+    a:focus-visible,
+    .button:focus-visible {
+      outline: 3px solid #f2b134;
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -5rem;
+      left: 1rem;
+      z-index: 10;
+      padding: 0.65rem 1rem;
+      color: var(--ink);
+      background: var(--paper);
+      border-radius: 0.25rem;
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    .shell {
+      width: min(70rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2rem 0 4rem;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 3.5rem;
+      color: #ffffff;
+    }
+
+    .site-name {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .masthead a { color: #ffffff; }
+
+    .paper {
+      margin-top: 1.5rem;
+      background: var(--paper);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 0.4rem;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .title-block {
+      padding: clamp(2rem, 6vw, 4.75rem) clamp(1.4rem, 6vw, 5.5rem) 2.5rem;
+      border-top: 0.42rem solid var(--accent);
+    }
+
+    .label {
+      margin: 0 0 1rem;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      font-family: var(--serif);
+      font-weight: 600;
+      line-height: 1.16;
+    }
+
+    h1 {
+      max-width: 21ch;
+      margin: 0;
+      color: var(--accent-dark);
+      font-size: clamp(2rem, 5vw, 3.65rem);
+      letter-spacing: -0.025em;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      color: var(--accent-dark);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    .byline {
+      display: grid;
+      gap: 0.2rem;
+      margin-top: 2rem;
+      color: var(--muted);
+    }
+
+    .author {
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .orcid {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      width: fit-content;
+      margin-top: 0.25rem;
+      font-size: 0.95rem;
+    }
+
+    .orcid-mark {
+      display: inline-grid;
+      width: 1.25rem;
+      height: 1.25rem;
+      place-items: center;
+      color: #ffffff;
+      background: #a6ce39;
+      border-radius: 50%;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.8rem;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--accent-dark);
+      border-radius: 0.25rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button.primary {
+      color: #ffffff;
+      background: var(--accent-dark);
+    }
+
+    .button.primary:hover { background: var(--accent); }
+
+    .button.secondary { background: #ffffff; }
+
+    .metadata-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #f8fafb;
+    }
+
+    .metadata-item {
+      min-width: 0;
+      padding: 1rem clamp(1rem, 3vw, 2rem);
+    }
+
+    .metadata-item + .metadata-item { border-left: 1px solid var(--line); }
+
+    .metadata-key {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .metadata-value {
+      display: block;
+      overflow-wrap: anywhere;
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    main { padding: 0 clamp(1.4rem, 6vw, 5.5rem) 4rem; }
+
+    section {
+      padding-top: clamp(2.4rem, 5vw, 4rem);
+    }
+
+    .abstract {
+      max-width: 72ch;
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      line-height: 1.82;
+    }
+
+    .keywords {
+      margin-top: 1.4rem;
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    .availability-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .resource {
+      min-height: 100%;
+      padding: 1.25rem;
+      background: var(--accent-soft);
+      border-left: 0.24rem solid var(--accent);
+      border-radius: 0.2rem;
+    }
+
+    .resource h3 {
+      margin: 0 0 0.45rem;
+      color: var(--accent-dark);
+      font-size: 1rem;
+    }
+
+    .resource p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .resource a {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-weight: 750;
+    }
+
+    .citation-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .citation {
+      margin: 0;
+      padding: 1.25rem 1.35rem;
+      background: #f8fafb;
+      border: 1px solid var(--line);
+      border-radius: 0.25rem;
+      font-family: var(--serif);
+      font-size: 1rem;
+    }
+
+    .citation strong {
+      display: block;
+      margin-bottom: 0.45rem;
+      color: var(--accent-dark);
+      font-family: var(--sans);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    footer {
+      padding: 1.5rem clamp(1.4rem, 6vw, 5.5rem);
+      color: var(--muted);
+      background: #f8fafb;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+    }
+
+    footer p { margin: 0; }
+
+    @media (max-width: 760px) {
+      body { background: var(--page); }
+
+      .shell {
+        width: 100%;
+        padding: 0;
+      }
+
+      .masthead {
+        min-height: auto;
+        padding: 1rem 1.25rem;
+        background: var(--accent-dark);
+      }
+
+      .paper {
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .metadata-strip { grid-template-columns: 1fr; }
+
+      .metadata-item + .metadata-item {
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .availability-grid { grid-template-columns: 1fr; }
+
+      .button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .shell { width: 100%; padding: 0; }
+      .masthead, .actions { display: none; }
+      .paper { box-shadow: none; border: 0; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to article information</a>
+
+  <div class="shell">
+    <header class="masthead" aria-label="Site header">
+      <p class="site-name">Research page · Working paper v1.0</p>
+      <a href="https://github.com/adanfabbri/lightweight-enterprise-ai-governance">View repository</a>
+    </header>
+
+    <article class="paper">
+      <header class="title-block">
+        <p class="label">Preprint · August 2026 · Not peer reviewed</p>
+        <h1>A Lightweight Governance Framework for Reliable Enterprise AI Agents: An Exploratory Evaluation</h1>
+
+        <div class="byline">
+          <span class="author">Adan Fabbri</span>
+          <span>Independent Researcher, São Paulo, Brazil</span>
+          <a class="orcid" href="https://orcid.org/0009-0006-4871-6675" rel="me">
+            <span class="orcid-mark" aria-hidden="true">iD</span>
+            <span>ORCID 0009-0006-4871-6675</span>
+          </a>
+        </div>
+
+        <nav class="actions" aria-label="Article resources">
+          <a class="button primary" href="https://raw.githubusercontent.com/adanfabbri/lightweight-enterprise-ai-governance/main/paper/Adan_Fabbri_Lightweight_AI_Governance_v1.0.pdf">Read the PDF</a>
+          <a class="button secondary" href="https://doi.org/10.6084/m9.figshare.33158846">Preprint DOI</a>
+          <a class="button secondary" href="https://doi.org/10.5281/zenodo.21716698">Data and code DOI</a>
+        </nav>
+      </header>
+
+      <div class="metadata-strip" aria-label="Publication metadata">
+        <div class="metadata-item">
+          <span class="metadata-key">Preprint DOI</span>
+          <a class="metadata-value" href="https://doi.org/10.6084/m9.figshare.33158846">10.6084/m9.figshare.33158846</a>
+        </div>
+        <div class="metadata-item">
+          <span class="metadata-key">Experimental package</span>
+          <a class="metadata-value" href="https://doi.org/10.5281/zenodo.21716698">10.5281/zenodo.21716698</a>
+        </div>
+        <div class="metadata-item">
+          <span class="metadata-key">Publication date</span>
+          <span class="metadata-value"><time datetime="2026-08-04">4 August 2026</time></span>
+        </div>
+      </div>
+
+      <main id="content">
+        <section aria-labelledby="abstract-heading">
+          <h2 id="abstract-heading">Abstract</h2>
+          <p class="abstract">Enterprise AI agents require controls that make risk, approval, and evidence visible without turning every prototype into a complex platform. This paper presents a lightweight governance intervention composed of seven explicit policies and a structured audit schema. An exploratory experiment compared a basic condition with a governed condition using the same GPT-5 mini snapshot, ten synthetic IT incident scenarios, and three repetitions per condition (60 API calls). Under a strict exact-label rubric, task agreement was 46.7% for the basic condition and 33.3% for the governed condition; the paired difference was not statistically significant (exact McNemar p = 0.219). Manual review found no substantive policy violation in either condition. The governed condition produced complete audit fields in all runs, compared with none in the basic schema, but increased mean latency from 4.26 s to 10.34 s and total token use by 110.7%. The results show that explicit governance improved auditability but did not demonstrate an accuracy or safety advantage in this small synthetic study. They also reveal a trade-off between trace quality, cost, latency, and conservative classification behavior.</p>
+          <p class="keywords"><strong>Keywords:</strong> AI agents; agentic AI; AI governance; auditability; human approval; prompt injection; enterprise AI; observability.</p>
+        </section>
+
+        <section aria-labelledby="availability-heading">
+          <h2 id="availability-heading">Data and Code Availability</h2>
+          <div class="availability-grid">
+            <div class="resource">
+              <h3>Archived package</h3>
+              <p>The versioned experimental package, including code, protocol, synthetic scenarios, policies, and results, is archived on Zenodo.</p>
+              <a href="https://doi.org/10.5281/zenodo.21716698">Open Zenodo record</a>
+            </div>
+            <div class="resource">
+              <h3>Source repository</h3>
+              <p>The public repository contains the reproducible experiment, documentation, raw outputs, and the final manuscript.</p>
+              <a href="https://github.com/adanfabbri/lightweight-enterprise-ai-governance">Open GitHub repository</a>
+            </div>
+            <div class="resource">
+              <h3>Final manuscript</h3>
+              <p>The complete version 1.0 preprint is available as a searchable, openly accessible PDF.</p>
+              <a href="https://github.com/adanfabbri/lightweight-enterprise-ai-governance/blob/main/paper/Adan_Fabbri_Lightweight_AI_Governance_v1.0.pdf">View PDF in the repository</a>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="citation-heading">
+          <h2 id="citation-heading">Citation</h2>
+          <div class="citation-list">
+            <p class="citation">
+              <strong>Preprint</strong>
+              Fabbri, A. (2026). <em>A Lightweight Governance Framework for Reliable Enterprise AI Agents: An Exploratory Evaluation</em> (Version 1.0) [Preprint]. Figshare. <a href="https://doi.org/10.6084/m9.figshare.33158846">https://doi.org/10.6084/m9.figshare.33158846</a>
+            </p>
+            <p class="citation">
+              <strong>Software and experimental package</strong>
+              Fabbri, A. (2026). <em>Lightweight Enterprise AI Governance Experiment</em> (Version 1.0.0) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.21716698">https://doi.org/10.5281/zenodo.21716698</a>
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Preprint version 1.0 · This research page links to the preserved scholarly record and its supporting experimental package.</p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
